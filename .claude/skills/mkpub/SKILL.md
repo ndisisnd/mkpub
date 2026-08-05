@@ -1,7 +1,7 @@
 ---
 name: mkpub
 description: Generates and updates a repository's four public-facing docs — README.md, LICENSE.md, SECURITY.md, and llms.txt — from a scan of the repo itself. The README uses a figlet-rendered centered header and badgen badges. Use when the user says "write a README", "generate docs for this repo", "add a license", "add a security policy", "add llms.txt", "/mkpub", or asks to document a repository or skill for release.
-argument-hint: "[--init] [--readme] [--license] [--security] [--llms] [--update] [--desc] [--tag] [--help]"
+argument-hint: "[--init] [--readme] [--license] [--security] [--llms] [--update] [--release] [--desc] [--tag] [--help]"
 ---
 
 # mkpub
@@ -24,6 +24,7 @@ protocol for each mode you're running, and read nothing else.
 | `/mkpub --security` | `SECURITY.md` — reporting channel and supported versions | `refs/protocol-security.md` |
 | `/mkpub --llms` | `llms.txt` — an index for agents landing in the repo | `refs/protocol-llms.md` |
 | `/mkpub --update` | Re-scans and refreshes only what actually drifted | `refs/protocol-update.md` |
+| `/mkpub --release` | Adds a release blurb to the bottom of the README header | `refs/protocol-release.md` |
 
 **Prints to the terminal only — writes nothing:**
 
@@ -34,7 +35,9 @@ protocol for each mode you're running, and read nothing else.
 | `/mkpub --help` | This menu | none — see below |
 
 Flags combine: `/mkpub --readme --llms` runs both protocols. `--init` does **not** include
-`--desc` or `--tag` — they produce no files, so there's nothing for an init to create.
+`--desc` or `--tag` — they produce no files, so there's nothing for an init to create. It
+doesn't include `--release` either: a repo going public for the first time has no newer
+version to announce.
 
 `refs/voice.md` is shared, and `protocol-readme.md` requires it. It does **not** apply to
 `--desc` or `--tag`, which have their own register.

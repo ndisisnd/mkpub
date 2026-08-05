@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="LICENSE.md"><img src="https://badgen.net/badge/license/MIT/blue" alt="License: MIT"></a>
-  <img src="https://badgen.net/badge/modes/7/8B5CF6" alt="7 modes">
+  <img src="https://badgen.net/badge/modes/8/8B5CF6" alt="8 modes">
   <img src="https://badgen.net/badge/fonts/4%20bundled/6C5CE7" alt="4 bundled fonts">
   <img src="https://badgen.net/badge/deps/figlet/grey" alt="Depends on figlet">
 </p>
@@ -45,6 +45,7 @@ works, how to update it, an FAQ, the license, and acknowledgments.
 - **`--security`** — `SECURITY.md`, with a reporting channel that actually resolves
 - **`--llms`** — `llms.txt`, an index for agents landing in the repo
 - **`--update`** — checks all four against the repo and refreshes what drifted
+- **`--release`** — adds a release blurb to the bottom of the README header
 - **`--init`** — all four (this is also what running with no arguments does)
 - **`--help`** — the mode menu, one line each
 

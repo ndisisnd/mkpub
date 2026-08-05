@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented here.
 
+## 2026-08-05
+
+### [7] — Tell existing users a new version shipped, right in the README header
+
+- `.claude/skills/mkpub/refs/protocol-release.md`: Added — the `--release` protocol: where the version comes from (release notes, then manifests, then tags, then changelog, then commits), how the update CTA is taken from the README's own install section, and the marked block that makes a re-run replace the old blurb instead of stacking a new one
+- `.claude/skills/mkpub/SKILL.md`: Added — `--release` in the mode table and argument hints
+  - Changed — `--init` excludes `--release`, since a first-time public repo has no newer version to announce
+- `.claude/skills/mkpub/refs/protocol-update.md`: Added — a stale release blurb now counts as drift, so `--update` refreshes it
+- `README.md`: Added — `--release` in the mode list
+  - Changed — modes badge from 7 to 8
+- `llms.txt`: Added — the new protocol in the reference index
+- `.gitignore`: Added — ignore the headroom session marker and `.serena/`
+
 ## 2026-07-18
 
 ### [6] — See mkpub credited in its own README's acknowledgments

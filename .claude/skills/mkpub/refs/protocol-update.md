@@ -34,6 +34,9 @@ Check, in rough order of how often it rots:
 - **Version numbers** — against the manifest and tags
 - **Modes, flags, commands, skills** — added, removed, or renamed since the file was
   written. Compare against the real definitions, not the README's own list.
+- **Release blurb** — if the header carries a `<!-- mkpub:release vX.Y.Z -->` block and the
+  repo has released since, refresh it via `refs/protocol-release.md`. Same version, leave
+  it. No block at all is not drift — don't add one; that's `--release`.
 - **File tree** — regenerate it if one is present; don't hand-patch
 - **Links** — dead internal links, moved files, renamed anchors
 - **Scaffolds** — did the user fill in Acknowledgments? Leave it alone if so. Still empty?
