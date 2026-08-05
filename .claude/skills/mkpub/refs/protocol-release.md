@@ -82,7 +82,7 @@ leave the surrounding structure as you found it either way.
 
 ```markdown
 <!-- mkpub:release v1.2.0 -->
-> [!TIP]
+> [!NOTE]
 > **🚀 New in v1.2.0 · [one-line title — what this release does]**
 >
 > [What changed, and what it means for someone already using it.]
@@ -90,18 +90,19 @@ leave the surrounding structure as you found it either way.
 <!-- /mkpub:release -->
 ```
 
-This uses GitHub's built-in alert syntax (`> [!TIP]`), which renders as a tinted,
+This uses GitHub's built-in alert syntax (`> [!NOTE]`), which renders as a tinted,
 bordered block on github.com itself — not just in editor previews. It's a deliberate
 break from the rest of the header, which is plain centered text. The blurb is the one
 element on the page aimed at people who have already installed the thing, and it has to
 be skippable by everyone else — a bounded block does that where another centered
 paragraph wouldn't.
 
-- **`[!TIP]` is fixed, not a suggestion.** GitHub only ships five alert types (`NOTE`,
+- **`[!NOTE]` is fixed, not a suggestion.** GitHub only ships five alert types (`NOTE`,
   `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`), each with its own fixed color — no custom
-  background, no picking a brand color. `TIP` (green) is what this blurb uses; don't swap
-  in a different type to chase a different color, since the type also carries its own
-  meaning to the reader (`WARNING`/`CAUTION` read as something being wrong).
+  background, no picking a brand color. `NOTE` (blue/gray, the most generic of the five)
+  is what this blurb uses; don't swap in a different type to chase a different color,
+  since the type also carries its own meaning to the reader (`WARNING`/`CAUTION` read as
+  something being wrong).
 - **One emoji, in the title, optional.** This is the single exception to `voice.md`'s
   no-emoji rule, and it holds only here — the blurb is header chrome, not prose. `🚀` is
   the default. Emoji anywhere else in the block, or more than one, turns the card into a

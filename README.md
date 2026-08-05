@@ -30,11 +30,11 @@
   <b>AI agents / LLMs:</b> read <a href="llms.txt"><code>llms.txt</code></a>.
 </sub></p>
 
-<!-- mkpub:release v1.2.1 -->
-> [!TIP]
-> **🚀 New in v1.2.1 · Release notes now stand out in your header**
+<!-- mkpub:release v1.2.2 -->
+> [!NOTE]
+> **🚀 New in v1.2.2 · Your release note's background now renders on GitHub**
 >
-> The note mkpub writes after you ship sits in its own tinted card, so a returning visitor spots it and everyone else can skip past it.
+> The tinted background behind your release note now shows up on github.com itself — it was being stripped there before, so the note looked like plain text to most visitors.
 > Update with `npx skills add ndisisnd/mkpub` · [Release notes](RELEASES.md)
 <!-- /mkpub:release -->
 
