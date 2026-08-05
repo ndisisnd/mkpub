@@ -30,7 +30,20 @@
   <b>AI agents / LLMs:</b> read <a href="llms.txt"><code>llms.txt</code></a>.
 </sub></p>
 
----
+<!-- mkpub:release v1.2.0 -->
+<div style="background: #1a1a1a; padding: 12px; color: white">
+<h4 align="center">
+  <strong>🚀 New in v1.2.0 · Announce your releases in your README header</strong>
+</h4>
+
+<p align="center"><sub>
+  mkpub now writes a short release note into the header it generates — the version, what shipped, and the one command to update.<br/>
+  Run <code>/mkpub --release</code> after you ship; a re-run replaces the old note instead of stacking a second one.<br/>
+  Update with <code>npx skills add ndisisnd/mkpub</code> · <a href="RELEASES.md">Release notes</a>
+</sub></p>
+</div>
+<!-- /mkpub:release -->
+
 
 ## What it does
 

@@ -4,6 +4,15 @@ All notable changes to this project will be documented here.
 
 ## 2026-08-05
 
+### [8] — Release blurbs stand out from the rest of the header
+
+- `.claude/skills/mkpub/refs/protocol-release.md`: Changed — the blurb is now a bounded card with a rocket in the title, so it reads as a separate note rather than one more line of centered header text
+  - Added — a single emoji in the title is allowed here, the one documented exception to the no-emoji voice rule
+  - Added — the dark background is best-effort, since GitHub strips inline styles; the note has to read correctly without it and can't put meaning in the colour
+  - Added — a tag-closing-order rule, after crossed tags shipped in this repo's own header
+  - Changed — the blurb no longer requires a horizontal rule beneath the header; the card provides its own boundary
+- `README.md`: Changed — mkpub's own v1.2.0 blurb now uses the card style, in place of the header rule
+
 ### [7] — Tell existing users a new version shipped, right in the README header
 
 - `.claude/skills/mkpub/refs/protocol-release.md`: Added — the `--release` protocol: where the version comes from (release notes, then manifests, then tags, then changelog, then commits), how the update CTA is taken from the README's own install section, and the marked block that makes a re-run replace the old blurb instead of stacking a new one

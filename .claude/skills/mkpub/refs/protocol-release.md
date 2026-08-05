@@ -72,25 +72,50 @@ the recommended one. The Installation section is where the alternatives live.
 ## Step 4 — The block
 
 Goes at the **bottom of the header**: after the last centered element (the agents/llms.txt
-line, or the nav row if there isn't one) and **above the `---` rule** that closes the
-header. Never below the rule — past it you're in the body, and a release note in the body
-is a section, not a header note.
+line, or the nav row if there isn't one) and above the first `##` section of the body. It
+is the last thing in the header and the last thing before the content starts.
+
+If the header ends in a `---` rule, the blurb goes **above** it. Never below — past the
+rule you're in the body, and a release note in the body is a section, not a header note.
+The card carries its own boundary, so a header that has no rule doesn't need one added;
+leave the surrounding structure as you found it either way.
 
 ```html
-<!-- mkpub:release v1.1.1 -->
-<p align="center">
-  <strong>New in v1.1.1 · [one-line title — what this release does]</strong>
-</p>
+<!-- mkpub:release v1.2.0 -->
+<div style="background: #1a1a1a; padding: 12px; color: white">
+<h4 align="center">
+  <strong>🚀 New in v1.2.0 · [one-line title — what this release does]</strong>
+</h4>
 
 <p align="center"><sub>
-  [Two or three lines. What changed and what it means for someone already using it.]<br/>
+  [What changed, and what it means for someone already using it.]<br/>
+  [A second line if the release earns one.]<br/>
   Update with <code>[the CTA command]</code> · <a href="RELEASES.md">Release notes</a>
 </sub></p>
+</div>
 <!-- /mkpub:release -->
 ```
 
+The card is a deliberate break from the rest of the header, which is plain centered text.
+The blurb is the one element on the page aimed at people who have already installed the
+thing, and it has to be skippable by everyone else — a bounded block does that where
+another centered paragraph wouldn't.
+
+- **The dark background is best-effort.** GitHub's markdown sanitizer strips `style`
+  attributes, so on github.com the card renders as an ordinary centered block; the styling
+  shows up in editor previews and anywhere else the HTML survives. Keep the attribute —
+  it costs nothing where it's stripped — but the blurb has to read correctly *without* it.
+  Never put meaning in the color: no white-on-dark text that turns invisible, no
+  background carrying information the words don't.
+- **One emoji, in the title, optional.** This is the single exception to `voice.md`'s
+  no-emoji rule, and it holds only here — the blurb is header chrome, not prose. `🚀` is
+  the default. Emoji anywhere else in the block, or more than one, turns the card into a
+  banner.
 - The `<!-- mkpub:release vX.Y.Z -->` marker is load-bearing. It's how a later `--release`
   or `--update` finds the block to replace and how it knows which version is on the page.
+- **Close the tags in the right order** — `<p align="center"><sub>` closes `</sub></p>`,
+  and the wrapping `</div>` comes last. Crossed tags render fine in most previews and
+  break unpredictably on GitHub, which is the worst kind of bug to ship in a header.
 - **Replace, never stack.** One blurb in a README. If a marked block exists, swap its
   contents. If an unmarked one exists — a note someone hand-wrote — ask before touching it.
 - Drop the `Release notes` link if there's no `RELEASES.md` or `CHANGELOG.md` to point at.
@@ -103,9 +128,13 @@ is a section, not a header note.
 One line, under about ten words, saying what the release does for the reader. Not the
 version's codename, not a commit subject.
 
-> ✅ `New in v1.1.1 · Generated READMEs now credit mkpub automatically`
-> ❌ `New in v1.1.1 · Release v1.1.1`
-> ❌ `New in v1.1.1 · feat(readme): add self-credit line to acknowledgments`
+> ✅ `🚀 New in v1.1.1 · Generated READMEs now credit mkpub automatically`
+> ❌ `🚀 New in v1.1.1 · Release v1.1.1`
+> ❌ `🚀 New in v1.1.1 · feat(readme): add self-credit line to acknowledgments`
+
+The `New in <version> · ` prefix is fixed. The title is what follows the middot, and the
+whole line still has to fit on one line on a phone — the card gives you a box, not more
+room.
 
 ### The description
 
@@ -138,4 +167,7 @@ mark the release on it.
 - Announcing a release the repo has no evidence of
 - Repeating the tagline instead of saying what changed
 - A CTA that installs from scratch when the reader already has it installed
-- Emoji, banners, or `🚨 NEW 🚨` framing — the header is already the loudest part of the page
+- Stacking emoji, or `🚨 NEW 🚨` framing — one in the title is the whole allowance
+- Styling the card so it only makes sense with the background applied, when GitHub strips it
+- Growing the card past four lines — at that size it stops being a note and starts
+  competing with the tagline for the reader's first thirty seconds
