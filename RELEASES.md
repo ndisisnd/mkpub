@@ -2,6 +2,13 @@
 
 What's new for you, release by release.
 
+## v1.2.2 — 2026-08-05
+
+> The release blurb's dark background now actually shows up on GitHub — it was silently disappearing before because of how GitHub strips styling from README pages.
+
+### 🐛 Fixed
+- The tinted background behind your release announcement now renders on github.com itself, not just in editors and other previews — it was being stripped there before, so the note looked like plain text to most visitors.
+
 ## v1.2.1 — 2026-08-05
 
 > The release note in your README header now reads as an announcement rather than one more line of centered text. It sits in its own card, led by a single rocket, so a returning visitor spots it and everyone else can skip past it.
