@@ -4,6 +4,11 @@ All notable changes to this project will be documented here.
 
 ## 2026-08-05
 
+### [10] — Release blurb uses a more generic alert type
+
+- `README.md`: Changed — release blurb switched from GitHub's `[!TIP]` alert to `[!NOTE]`, a more generic label than "tip"
+- `.claude/skills/mkpub/refs/protocol-release.md`: Changed — template and guidance updated to reference `[!NOTE]` in place of `[!TIP]`
+
 ### [9] — Release blurb background now renders on GitHub
 
 - `README.md`: Changed — swapped the dark HTML card for GitHub's native `> [!TIP]` alert, since inline `style` backgrounds are stripped by GitHub's sanitizer and never actually rendered on github.com
