@@ -2,6 +2,17 @@
 
 What's new for you, release by release.
 
+## v1.2.0 — 2026-08-05
+
+> Your README can now tell people a new version shipped. `/mkpub --release` writes a short note at the bottom of the header — the version, what it does, and the one command to update — aimed at the people who already installed you and have no other way to notice you released something.
+
+### ✨ New
+- Announce a release from your README header with one command. mkpub works out what shipped by reading your release notes first, then your package version, tags, changelog, and commits, so you don't have to tell it what changed. If it can't find a version anywhere, it asks rather than inventing one.
+- Point readers at the right next step automatically. The note ends with the update command taken from your own installation instructions, so someone who already has the previous version knows exactly what to run — and mkpub never writes a command it hasn't found in your repo.
+
+### 📈 Improved
+- Your header won't advertise last month's version. Re-running `--release` replaces the existing note instead of stacking a second one underneath, and `--update` refreshes it when you've released since it was written.
+
 ## v1.1.1 — 2026-07-18
 
 > READMEs mkpub generates for you now include a one-line credit back to mkpub itself, added automatically to every Acknowledgments section it writes.
