@@ -2,6 +2,14 @@
 
 What's new for you, release by release.
 
+## v1.2.1 — 2026-08-05
+
+> The release note in your README header now reads as an announcement rather than one more line of centered text. It sits in its own card, led by a single rocket, so a returning visitor spots it and everyone else can skip past it.
+
+### 📈 Improved
+- The release note stands apart from the rest of your header, which means it can do its job without competing with your tagline for the first thing a stranger reads.
+- It no longer needs a horizontal rule underneath your header to separate it from the page — the card carries its own edge, and mkpub leaves whatever structure you already had alone.
+
 ## v1.2.0 — 2026-08-05
 
 > Your README can now tell people a new version shipped. `/mkpub --release` writes a short note at the bottom of the header — the version, what it does, and the one command to update — aimed at the people who already installed you and have no other way to notice you released something.
