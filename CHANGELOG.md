@@ -4,6 +4,14 @@ All notable changes to this project will be documented here.
 
 ## 2026-08-05
 
+### [9] — Release blurb background now renders on GitHub
+
+- `README.md`: Changed — swapped the dark HTML card for GitHub's native `> [!TIP]` alert, since inline `style` backgrounds are stripped by GitHub's sanitizer and never actually rendered on github.com
+- `.claude/skills/mkpub/refs/protocol-release.md`: Changed — release-blurb template and guidance rewritten around the alert syntax
+  - Removed — the "dark background is best-effort" guidance, no longer true now that the alert renders natively
+  - Added — a rule against swapping alert types to chase a color, since each type still carries its own meaning to the reader
+  - Removed — the tag-closing-order rule, no longer applicable without HTML tags
+
 ### [8] — Release blurbs stand out from the rest of the header
 
 - `.claude/skills/mkpub/refs/protocol-release.md`: Changed — the blurb is now a bounded card with a rocket in the title, so it reads as a separate note rather than one more line of centered header text

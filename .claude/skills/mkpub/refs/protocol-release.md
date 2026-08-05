@@ -80,42 +80,37 @@ rule you're in the body, and a release note in the body is a section, not a head
 The card carries its own boundary, so a header that has no rule doesn't need one added;
 leave the surrounding structure as you found it either way.
 
-```html
+```markdown
 <!-- mkpub:release v1.2.0 -->
-<div style="background: #1a1a1a; padding: 12px; color: white">
-<h4 align="center">
-  <strong>🚀 New in v1.2.0 · [one-line title — what this release does]</strong>
-</h4>
-
-<p align="center"><sub>
-  [What changed, and what it means for someone already using it.]<br/>
-  [A second line if the release earns one.]<br/>
-  Update with <code>[the CTA command]</code> · <a href="RELEASES.md">Release notes</a>
-</sub></p>
-</div>
+> [!TIP]
+> **🚀 New in v1.2.0 · [one-line title — what this release does]**
+>
+> [What changed, and what it means for someone already using it.]
+> Update with `[the CTA command]` · [Release notes](RELEASES.md)
 <!-- /mkpub:release -->
 ```
 
-The card is a deliberate break from the rest of the header, which is plain centered text.
-The blurb is the one element on the page aimed at people who have already installed the
-thing, and it has to be skippable by everyone else — a bounded block does that where
-another centered paragraph wouldn't.
+This uses GitHub's built-in alert syntax (`> [!TIP]`), which renders as a tinted,
+bordered block on github.com itself — not just in editor previews. It's a deliberate
+break from the rest of the header, which is plain centered text. The blurb is the one
+element on the page aimed at people who have already installed the thing, and it has to
+be skippable by everyone else — a bounded block does that where another centered
+paragraph wouldn't.
 
-- **The dark background is best-effort.** GitHub's markdown sanitizer strips `style`
-  attributes, so on github.com the card renders as an ordinary centered block; the styling
-  shows up in editor previews and anywhere else the HTML survives. Keep the attribute —
-  it costs nothing where it's stripped — but the blurb has to read correctly *without* it.
-  Never put meaning in the color: no white-on-dark text that turns invisible, no
-  background carrying information the words don't.
+- **`[!TIP]` is fixed, not a suggestion.** GitHub only ships five alert types (`NOTE`,
+  `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`), each with its own fixed color — no custom
+  background, no picking a brand color. `TIP` (green) is what this blurb uses; don't swap
+  in a different type to chase a different color, since the type also carries its own
+  meaning to the reader (`WARNING`/`CAUTION` read as something being wrong).
 - **One emoji, in the title, optional.** This is the single exception to `voice.md`'s
   no-emoji rule, and it holds only here — the blurb is header chrome, not prose. `🚀` is
   the default. Emoji anywhere else in the block, or more than one, turns the card into a
   banner.
 - The `<!-- mkpub:release vX.Y.Z -->` marker is load-bearing. It's how a later `--release`
   or `--update` finds the block to replace and how it knows which version is on the page.
-- **Close the tags in the right order** — `<p align="center"><sub>` closes `</sub></p>`,
-  and the wrapping `</div>` comes last. Crossed tags render fine in most previews and
-  break unpredictably on GitHub, which is the worst kind of bug to ship in a header.
+- **Every line of the alert body needs its own `>` prefix**, including the blank line
+  between the title and the description — drop the `>` on any line and GitHub renders
+  the rest as plain text outside the alert box.
 - **Replace, never stack.** One blurb in a README. If a marked block exists, swap its
   contents. If an unmarked one exists — a note someone hand-wrote — ask before touching it.
 - Drop the `Release notes` link if there's no `RELEASES.md` or `CHANGELOG.md` to point at.
@@ -168,6 +163,7 @@ mark the release on it.
 - Repeating the tagline instead of saying what changed
 - A CTA that installs from scratch when the reader already has it installed
 - Stacking emoji, or `🚨 NEW 🚨` framing — one in the title is the whole allowance
-- Styling the card so it only makes sense with the background applied, when GitHub strips it
+- Swapping the alert type to chase a color (`WARNING` for orange, `CAUTION` for red) —
+  the type's meaning to the reader matters more than the color
 - Growing the card past four lines — at that size it stops being a note and starts
   competing with the tagline for the reader's first thirty seconds
