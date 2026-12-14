@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented here.
 
+## 2026-12-14
+
+### [11] — Commits follow the kermit v4 style
+
+Every commit in this repo now follows the kermit v4 commit style. The old kermit v3 settings, which v4 no longer reads, are gone.
+
+- `CLAUDE.md`: Added. It holds the kermit commit rule.
+- `.gitignore`: Changed. The line for the old `.claude/kermit/` folder is gone.
+- `.claude/kermit/`: Removed. v4 does not read `pref.json` or `state.json`.
+- `.claude/settings.json`: Removed. The old kermit merge-guard hook pointed at a script v4 no longer ships.
+
 ## 2026-08-05
 
 ### [10] — Release blurb uses a more generic alert type
