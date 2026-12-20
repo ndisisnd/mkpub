@@ -5,15 +5,19 @@ and [headroom](https://github.com/headroomlabs-ai/headroom).
 
 ## Steps
 
-1. **Read `voice.md`.** Not optional, and not after drafting. The voice rules change
-   sentence construction, so reading them afterward means rewriting everything.
+1. **Read `voice.md`.** Plain English is required. Not optional, and not after
+   drafting. The voice rules change sentence construction, so reading them afterward
+   means rewriting everything.
 2. Confirm `figlet` exists (`command -v figlet`). If missing, see [Rendering the
    title](#rendering-the-title).
 3. Resolve the GitHub slug from `git remote get-url origin`. No remote → ask, or drop
    the live badges. Never write `<owner>` into a badge URL.
 4. Render the figlet title and build the header block.
 5. Write the seven required sections in order.
-6. Scaffold what isn't generatable; report the list to the user when you finish.
+6. Scaffold what isn't generatable.
+7. **Plain English pass**, before writing to disk: cut words, then do the reread check
+   from `voice.md` rule 1. Put back only what a reader needs to follow.
+8. Write `README.md`; report the scaffold list to the user.
 
 ## The header (non-negotiable shape)
 

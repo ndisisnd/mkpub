@@ -4,6 +4,17 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-21
 
+### [13] — READMEs are written in Plain English
+
+mkpub now writes every README in Plain English. It picks the simplest words, cuts the word count, then rereads the result to make sure a reader can still follow it. This is phase 1 of the v1.3.0 plan.
+
+Spec: mkpub-v1.3.0 (.nxtup/in progress/mkpub-v1.3.0.md)
+
+- `.claude/skills/mkpub/refs/voice.md`: Changed
+  - Added — a new top rule, Plain English: simple terms, fewer words, and a reread check
+  - Changed — the old three rules are now rules 2 to 4, and the rule-number references match
+- `.claude/skills/mkpub/refs/protocol-readme.md`: Changed — requires Plain English, and adds a Plain English pass before the README is written to disk
+
 ### [12] — Keep the planning folder out of git
 
 The planning tool's private folder is now ignored by git, so plan files stay on this machine and never show up as changes.

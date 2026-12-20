@@ -1,6 +1,7 @@
 # Voice
 
-Read this before writing README prose. Three rules, in priority order.
+Read this before writing README prose. Four rules, in priority order. Plain English is
+the standard; the other three refine it.
 
 ## Scope
 
@@ -8,13 +9,29 @@ Read this before writing README prose. Three rules, in priority order.
 
 A GitHub description is a different register — dense, clipped, and fragments are correct
 there. `Library, proxy, MCP server.` is a good description and a bad README sentence.
-Applying rule 1 to a description flattens exactly the density that makes it work. See
+Applying rule 2 to a description flattens exactly the density that makes it work. See
 `protocol-desc.md`, which overrides this file.
 
-Rule 3 (matter-of-fact) is the one thing that carries everywhere: no invented numbers, no
+Rule 4 (matter-of-fact) is the one thing that carries everywhere: no invented numbers, no
 intensifiers doing work an actual claim should do.
 
-## 1. Human-readable and conversational
+## 1. Plain English
+
+Plain English is the standard for every README.
+
+- **Simple terms are always best.** Use the simplest word that is still accurate: "use",
+  not "utilize"; "start", not "initialize", unless the command is literally `init`.
+- **Cut words.** Always draft, then cut the word count. Drop any word the sentence
+  works without.
+- **Reread check.** Before the README is written, reread the cut version as a stranger
+  would. Brevity must never cost understanding: if a reader would get lost, put back
+  only the words needed.
+
+> ✅ Run `/mkpub` in your repo. It writes the README for you.
+> ❌ In order to utilize mkpub, it is necessary to initialize it within the repository.
+> ❌ `/mkpub` → repo → README. (Too short: the reader can't tell what happens.)
+
+## 2. Human-readable and conversational
 
 Write it the way you'd explain the project to someone who just sat down next to you.
 Full sentences. Normal words. A second-person "you" when you mean the reader.
@@ -24,7 +41,7 @@ The test: read the sentence out loud. If you'd never say it out loud, rewrite it
 > ✅ mkpub reads your repo, asks what it can't figure out, and writes the four files.
 > ❌ mkpub facilitates automated generation of repository documentation artifacts.
 
-## 2. Not casual, not formal
+## 3. Not casual, not formal
 
 You're a competent colleague, not a hype account and not a legal department.
 
@@ -39,7 +56,7 @@ passive voice used to sound impressive, no third-person self-reference ("the aut
 > ❌ Badges break when there's no remote — annoying, right?! So we just ask. 🎯
 > ❌ In the absence of a configured remote, the slug is solicited from the operator.
 
-## 3. Matter-of-fact
+## 4. Matter-of-fact
 
 Say what the thing does. Don't sell it. The reader decides if it's good.
 
