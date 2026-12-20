@@ -4,6 +4,16 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-21
 
+### [14] — New `--simplify` mode shrinks existing READMEs
+
+You can now run `/mkpub --simplify` to rewrite a repo's README files in fewer, plainer words. It shows a before-and-after for each file and writes nothing until you approve. This is phase 2 of the v1.3.0 plan.
+
+Spec: mkpub-v1.3.0 (.nxtup/in progress/mkpub-v1.3.0.md)
+
+- `.claude/skills/mkpub/refs/protocol-simplify.md`: Added — the new protocol: find the READMEs, rewrite, reread as a stranger, preview, then write only approved files
+  - Header, badges, code, links, versions and generated markers are never changed
+- `.claude/skills/mkpub/SKILL.md`: Changed — `--simplify` added to the argument hint and the modes table, and noted as not part of `--init`
+
 ### [13] — READMEs are written in Plain English
 
 mkpub now writes every README in Plain English. It picks the simplest words, cuts the word count, then rereads the result to make sure a reader can still follow it. This is phase 1 of the v1.3.0 plan.
