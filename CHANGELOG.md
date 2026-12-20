@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented here.
 
+## 2026-12-21
+
+### [12] — Keep the planning folder out of git
+
+The planning tool's private folder is now ignored by git, so plan files stay on this machine and never show up as changes.
+
+- `.gitignore`: Added the `.nxtup/` line.
+
 ## 2026-12-14
 
 ### [11] — Commits follow the kermit v4 style
