@@ -4,23 +4,14 @@ Writes `llms.txt` at the repo root.
 
 ## Steps
 
-1. Inventory the repo's real entry points — the files an agent would need to read to use
-   or modify this project.
+1. List real entry points: files an agent must read to use or change the project.
 2. Resolve the GitHub slug; links are absolute when a remote exists (see [Links](#links)).
 3. Write the file in the format below.
 4. Add the llms.txt pointer to the README header if `--readme` ran or `README.md` exists.
 
-## What llms.txt is
+## What it is
 
-A map for an agent that just landed in the repo and has a limited context window. It
-answers three questions: what is this, what should I read, and what should I not read.
-
-It is **not** a README for robots, not a sitemap, and not documentation. It's an index.
-The [spec](https://llmstxt.org) is loose; the format below is the useful part of it.
-
-The failure mode to design against: an agent reads llms.txt, still doesn't know which
-file to open, and greps the whole repo anyway. Every line either narrows that search or
-is dead weight.
+An index ([spec](https://llmstxt.org)) for an agent new to the repo: what this is, what to read, what to skip. Not a README, sitemap, or docs. If the agent still can't pick a file and greps the repo, it failed; every line must narrow the search.
 
 ## Format
 
@@ -48,45 +39,35 @@ the mental model, the one constraint that isn't obvious from reading the code.
 - [License](LICENSE.md): MIT
 ```
 
-## The link line
+## Link line
 
-`- [Title](url): description` — the description is the whole point. It tells an agent
-whether opening the file is worth the tokens.
+`- [Title](url): description`. The description says whether the file is worth opening.
 
 > ✅ `- [SKILL.md](.claude/skills/mkpub/SKILL.md): mode router — dispatches to refs/protocol-*.md`
 > ❌ `- [SKILL.md](.claude/skills/mkpub/SKILL.md): the skill file`
 
-Write descriptions for a reader deciding what to skip. "The skill file" is what the path
-already said.
-
 ## Sections
 
-- **Docs** — the primary path. What you'd hand someone on day one.
-- **Reference** — deeper material, read on demand.
-- **Optional** — explicitly cuttable. Per the spec, an agent under context pressure drops
-  this section first. Put license, changelog, and contributing here.
+- **Docs**: the primary path.
+- **Reference**: deeper, read on demand.
+- **Optional**: agents drop it first. License, changelog, contributing go here.
 
-Skip any section that would be empty. Three well-described links beat twelve links.
+Skip empty sections. Three good links beat twelve.
 
 ## Links
 
-**With a GitHub remote**, use absolute raw URLs — an agent fetching llms.txt over HTTP
-can't resolve a relative path:
+**With a GitHub remote**, use absolute raw URLs (relative paths fail over HTTP):
 
 ```
 https://raw.githubusercontent.com/<owner>/<repo>/main/README.md
 ```
 
-**Without one**, use repo-relative paths and note that the file is local-only.
+**Without one**, use repo-relative paths and note the file is local-only.
 
-Either way, **verify every path exists before writing it.** A dead link in llms.txt sends
-an agent looking for a file that isn't there, which is worse than omitting it. Check with
-`ls` or `find`, not from memory.
+Either way, **verify every path exists before writing it**, with `ls` or `find`, not memory. A dead link is worse than none.
 
 ## Scale
 
-Under 40 lines for most repos. If it's longer than the README, it's not an index anymore.
+Under 40 lines for most repos. Longer than the README isn't an index.
 
-Large or documentation-heavy projects sometimes also ship `llms-full.txt` — the full docs
-concatenated into one fetchable blob. Only suggest it if the repo has substantial prose
-docs already; don't scaffold an empty one.
+Suggest `llms-full.txt` (all docs in one blob) only if the repo already has substantial prose docs; never scaffold an empty one.

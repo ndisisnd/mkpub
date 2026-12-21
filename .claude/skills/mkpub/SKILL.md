@@ -6,11 +6,9 @@ argument-hint: "[--init] [--readme] [--license] [--security] [--llms] [--update]
 
 # mkpub
 
-Writes the four files a public repo needs before strangers land on it: `README.md`,
-`LICENSE.md`, `SECURITY.md`, `llms.txt`. Built for skill repos, works on any repo.
-
-This file routes. The actual instructions live in `refs/protocol-*.md` — read the
-protocol for each mode you're running, and read nothing else.
+Writes a public repo's four files: `README.md`, `LICENSE.md`, `SECURITY.md`, `llms.txt`.
+This file routes; instructions live in `refs/protocol-*.md`. Read only the protocols for
+the modes you run.
 
 ## Modes
 
@@ -18,7 +16,7 @@ protocol for each mode you're running, and read nothing else.
 
 | Invocation | What it does | Protocol |
 |---|---|---|
-| `/mkpub` or `/mkpub --init` | All four files, README written last | every protocol below — see Step 3 for order |
+| `/mkpub` or `/mkpub --init` | All four files, README written last | every protocol below (Step 3) |
 | `/mkpub --readme` | `README.md` — figlet header, badges, seven sections | `refs/protocol-readme.md` |
 | `/mkpub --license` | `LICENSE.md` — asks which license first, never infers | `refs/protocol-license.md` |
 | `/mkpub --security` | `SECURITY.md` — reporting channel and supported versions | `refs/protocol-security.md` |
@@ -35,117 +33,101 @@ protocol for each mode you're running, and read nothing else.
 | `/mkpub --tag` | GitHub topic tags, ready to paste | `refs/protocol-tag.md` |
 | `/mkpub --help` | This menu | none — see below |
 
-Flags combine: `/mkpub --readme --llms` runs both protocols. `--init` does **not** include
-`--desc` or `--tag` — they produce no files, so there's nothing for an init to create. It
-doesn't include `--release` either: a repo going public for the first time has no newer
-version to announce. Nor `--simplify`: it rewrites READMEs that already exist.
+Flags combine: `/mkpub --readme --llms` runs both. `--init` does **not** include `--desc`,
+`--tag` (no files), `--release` (nothing newer to announce) or `--simplify` (READMEs must
+already exist).
 
-`refs/voice.md` is shared, and `protocol-readme.md` requires it. It does **not** apply to
-`--desc` or `--tag`, which have their own register.
+`refs/voice.md` is shared; `protocol-readme.md` requires it. It does **not** apply to
+`--desc` or `--tag`.
 
 ### `--help`
 
-List every mode from both tables above — one line each, invocation then its "What it does"
-text, writes-files modes first — then stop. Drop the Protocol column; it's internal. Close
-with the one-liner that flags combine and that `/mkpub` alone means `--init`.
+List every mode from both tables, one line each (invocation, then "What it does"),
+writes-files modes first, no Protocol column. Close with a one-liner: flags combine, and
+`/mkpub` alone means `--init`. Then stop.
 
-`--help` short-circuits everything: no scan, no questions, no files, no protocol reads. It
-wins over any flag combined with it — `/mkpub --readme --help` prints the menu and does not
-write a README.
+`--help` short-circuits everything: no scan, questions, files or protocol reads. It wins
+over any combined flag: `/mkpub --readme --help` prints the menu and writes no README.
 
 ## Hard rules
 
-These hold across every mode.
+These hold in every mode.
 
-1. **Always use AskUserQuestion for decisions.** Never guess a license, a GitHub slug, or
-   a tagline. Batch into one call, up to 4 questions.
-2. **Gather context before asking.** A question you could have answered by reading the
-   repo is a wasted question.
-3. **Never invent facts.** No fabricated benchmarks, no invented contributors, no install
-   command you haven't verified. If it isn't derivable, scaffold it.
-4. **Never clobber.** Existing files get read first and merged or skipped, not
-   overwritten.
-5. **`--desc` and `--tag` never touch the filesystem.** They print and stop. Don't write
-   the output anywhere, don't offer to, don't ask where it should go. GitHub's description
-   and topics fields are the destination and only the user can paste into them.
-6. **`--help` is free.** It answers from this file alone. Reaching for a tool to serve a
-   `--help` is a bug.
+1. **Always use AskUserQuestion for decisions.** Never guess a license, GitHub slug or
+   tagline. One call, up to 4 questions.
+2. **Gather context before asking.** Never ask what the repo answers.
+3. **Never invent facts.** No made-up benchmarks, contributors or unverified install
+   commands. Not derivable? Scaffold it.
+4. **Never clobber.** Read existing files first, then merge or skip. Never overwrite.
+5. **`--desc` and `--tag` never touch the filesystem.** Print and stop. Don't write the
+   output, offer to, or ask where it goes. The user pastes it into GitHub.
+6. **`--help` is free.** It answers from this file alone. Using a tool for it is a bug.
 
 ## Step 1 — Gather context
 
-Every mode except `--help` starts here. Read whichever exist, in this order. Stop once you
-can describe the repo in two sentences.
+Every mode except `--help` starts here. Read what exists, in this order, until you can
+describe the repo in two sentences:
 
-```
-README.md  README.rst  docs/README.md      # existing prose — highest signal
-CLAUDE.md  AGENTS.md  .cursorrules         # what the repo tells agents about itself
-ARCHITECTURE.md  DESIGN.md  docs/          # how it works
-package.json  pyproject.toml  Cargo.toml   # name, version, deps, bin, scripts
-.claude/skills/*/SKILL.md                  # if it's a skill repo, these ARE the product
-CHANGELOG.md  LICENSE*  SECURITY*          # prior art, current license
-```
+1. `README.md`, `README.rst`, `docs/README.md` (highest signal)
+2. `CLAUDE.md`, `AGENTS.md`, `.cursorrules`
+3. `ARCHITECTURE.md`, `DESIGN.md`, `docs/`
+4. `package.json`, `pyproject.toml`, `Cargo.toml` (name, version, deps, bin, scripts)
+5. `.claude/skills/*/SKILL.md` (in a skill repo, these ARE the product)
+6. `CHANGELOG.md`, `LICENSE*`, `SECURITY*`
 
-**If none exist**, scan instead, then read the entry points you find:
+**If none exist**, scan, then read the entry points you find:
 
 ```bash
 find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' \
   -not -path '*/dist/*' -not -path '*/.venv/*' | head -100
 ```
 
-An empty repo is fine — say so and ask what the user is building. Don't invent it.
+Empty repo: say so and ask what the user is building. Don't invent it.
 
-**Always collect** — these drive badges, install, llms.txt links, and copyright:
+**Always collect** (for badges, install, llms.txt links, copyright):
 
 ```bash
-git remote get-url origin 2>/dev/null   # → owner/repo slug
-git log -1 --format=%cd 2>/dev/null     # → is this repo alive, what year
-git config user.name 2>/dev/null        # → copyright holder
+git remote get-url origin 2>/dev/null   # owner/repo slug
+git log -1 --format=%cd 2>/dev/null     # is it alive, what year
+git config user.name 2>/dev/null        # copyright holder
 ```
 
 ## Step 2 — Ask
 
-One `AskUserQuestion` call covering everything the scan couldn't answer, across all modes
-you're running. Ask once, up front — don't interrupt the user per file.
+One `AskUserQuestion` call, up front, for everything the scan couldn't answer across all
+modes you run.
 
-Use `preview` on options whenever the choice is visual. **Render the preview for real
-before you ask** — figlet the actual repo name in each font and paste the output into the
-option's `preview`. Don't describe what a font looks like; show it.
+Use `preview` when the choice is visual. **Render it for real before asking**: figlet the
+actual repo name in each font and paste the output into `preview`.
 
-The questions each mode needs are listed in its protocol. Across the four, the recurring
-ones are license (always ask), header font, GitHub slug when there's no remote, and
+Protocols list their questions: license (always), header font, GitHub slug if no remote,
 audience.
 
 ## Step 3 — Run the protocols
 
-Read each protocol file and follow it. In `--init`, order matters: README last, because
-it links to the other three.
+Read each protocol and follow it. In `--init`, README goes last: it links to the other
+three.
 
 ## Collisions
 
-Never clobber. When a target file exists:
+If a target file exists, read it, then:
 
-1. Read it.
-2. **Substantive** (real prose, not boilerplate) → ask: **merge** (keep their prose,
-   restructure around it) / **replace** / **skip**.
-3. **A stub** (empty, one heading, a generator default) → replace it, and say so.
-
-The user's own words are the most valuable thing in an existing README. Merging means
-their sentences survive and only the scaffolding changes.
+1. **Substantive** (real prose) → ask: **merge** (keep their prose, restructure around it)
+   / **replace** / **skip**.
+2. **Stub** (empty, one heading, generator default) → replace it, and say so.
 
 ## Scaffolding
 
-Some sections can't be written honestly. Write the heading, write an HTML comment saying
-exactly what belongs there, move on:
+If a section can't be written honestly, write the heading plus an HTML comment saying what
+belongs there:
 
 ```markdown
 ## Acknowledgments
 
-<!-- mkpub: not generatable — who or what actually helped. People, prior art,
-     libraries you leaned on. Delete this section if there's nothing to say. -->
+<!-- mkpub: not generatable — who or what helped. Delete if nothing to say. -->
 ```
 
-Scaffold, never fabricate: acknowledgments, benchmarks, performance numbers,
-testimonials, contributor lists, roadmap dates, demo GIFs, screenshots, live URLs.
+Scaffold, never fabricate: acknowledgments, benchmarks, performance numbers, testimonials,
+contributor lists, roadmap dates, demo GIFs, screenshots, live URLs.
 
-**Report every scaffold to the user when you finish.** That list is the handoff — it's
-the difference between a done README and one with invisible holes in it.
+**Report every scaffold to the user when you finish.**

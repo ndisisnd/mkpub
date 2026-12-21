@@ -4,6 +4,18 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-21
 
+### [15] — Protocol files are about a quarter smaller, so they load faster
+
+The files mkpub reads before each task are now shorter. They give the same instructions in fewer, simpler words. Together they went from 57 KB to 40 KB. This is phase 3 of the v1.3.0 plan.
+
+Spec: mkpub-v1.3.0 (.nxtup/in progress/mkpub-v1.3.0.md)
+
+- `.claude/skills/mkpub/SKILL.md`: Changed — shorter intro and notes; the modes tables, hard rules and `--help` behaviour are the same, and the frontmatter is untouched
+- `.claude/skills/mkpub/refs/protocol-readme.md`: Changed — rationale and repeat examples cut; every step, template and code block kept
+- `.claude/skills/mkpub/refs/protocol-release.md`: Changed — rationale and repeat examples cut; three anti-patterns folded into the rules they repeated
+- `.claude/skills/mkpub/refs/protocol-desc.md`, `protocol-license.md`, `protocol-llms.md`, `protocol-security.md`, `protocol-tag.md`, `protocol-update.md`, `protocol-simplify.md`, `voice.md`: Changed — filler and extra examples cut; steps, rules and cross-references kept
+  - The MIT license text and all templates are unchanged
+
 ### [14] — New `--simplify` mode shrinks existing READMEs
 
 You can now run `/mkpub --simplify` to rewrite a repo's README files in fewer, plainer words. It shows a before-and-after for each file and writes nothing until you approve. This is phase 2 of the v1.3.0 plan.
