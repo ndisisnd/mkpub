@@ -2,6 +2,18 @@
 
 What's new for you, release by release.
 
+## v1.3.0 — 2026-12-21
+
+> Your README can now be written, and rewritten, in plain English. The new `/mkpub --simplify` command cuts your README down to fewer, simpler words, and changes nothing until you say yes.
+
+### ✨ New
+- Simplify an existing README with one command. mkpub shows a before-and-after for each file and writes nothing until you approve. Your header, badges, code, links, versions and generated blocks are never touched.
+- It is separate from `--update`, which refreshes facts that have drifted. `--simplify` only changes how your words read.
+
+### 📈 Improved
+- Every README mkpub writes now follows one standard: the simplest words, as few as possible, then a reread to check a reader can still follow it.
+- mkpub's own instructions are shorter, from about 54 KB to about 40 KB, even with the new mode added, so they load faster. They say the same things in fewer words.
+
 ## v1.2.2 — 2026-08-05
 
 > The release blurb's dark background now actually shows up on GitHub — it was silently disappearing before because of how GitHub strips styling from README pages.

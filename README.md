@@ -30,11 +30,11 @@
   <b>AI agents / LLMs:</b> read <a href="llms.txt"><code>llms.txt</code></a>.
 </sub></p>
 
-<!-- mkpub:release v1.2.2 -->
+<!-- mkpub:release v1.3.0 -->
 > [!NOTE]
-> **🚀 New in v1.2.2 · Your release note's background now renders on GitHub**
+> **🚀 New in v1.3.0 · Simpler READMEs in plain English**
 >
-> The tinted background behind your release note now shows up on github.com itself — it was being stripped there before, so the note looked like plain text to most visitors.
+> New `/mkpub --simplify` rewrites your README in fewer, plainer words, and writes nothing until you approve. Every README mkpub writes now follows the same plain English rule.
 > Update with `npx skills add ndisisnd/mkpub` · [Release notes](RELEASES.md)
 <!-- /mkpub:release -->
 
@@ -52,6 +52,7 @@ works, how to update it, an FAQ, the license, and acknowledgments.
 - **`--security`** — `SECURITY.md`, with a reporting channel that actually resolves
 - **`--llms`** — `llms.txt`, an index for agents landing in the repo
 - **`--update`** — checks all four against the repo and refreshes what drifted
+- **`--simplify`** — rewrites README prose in fewer, plainer words, after you approve each change
 - **`--release`** — adds a release blurb to the bottom of the README header
 - **`--init`** — all four (this is also what running with no arguments does)
 - **`--help`** — the mode menu, one line each
@@ -109,6 +110,7 @@ flowchart TD
     router -->|--security| security[protocol-security] --> f3["SECURITY.md"]
     router -->|--llms| llms[protocol-llms] --> f4["llms.txt"]
     router -->|--update| update[protocol-update] --> f5["refreshed files"]
+    router -->|--simplify| simplify[protocol-simplify] --> f6["simpler README.md"]
 ```
 
 **The scan comes first** so that asking stays cheap.

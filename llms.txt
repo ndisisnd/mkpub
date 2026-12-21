@@ -30,6 +30,7 @@ One protocol per mode. Each is self-contained — read only the one you need.
 - [protocol-security.md](.claude/skills/mkpub/refs/protocol-security.md): `--security`. Resolving a real reporting channel, supported-version tables, and writing an honest Scope section.
 - [protocol-llms.md](.claude/skills/mkpub/refs/protocol-llms.md): `--llms`. The format of this file, and why link descriptions carry the weight.
 - [protocol-update.md](.claude/skills/mkpub/refs/protocol-update.md): `--update`. Diff semantics — what counts as drift, what's the user's wording and stays untouched.
+- [protocol-simplify.md](.claude/skills/mkpub/refs/protocol-simplify.md): `--simplify`. Rewrites README prose in fewer, plainer words, shows a before-and-after for each file, and writes nothing until you approve.
 - [protocol-release.md](.claude/skills/mkpub/refs/protocol-release.md): `--release`. The release blurb in the README header — where the version comes from, the marker that makes a re-run replace rather than stack, and how the update CTA is derived.
 
 ## Optional

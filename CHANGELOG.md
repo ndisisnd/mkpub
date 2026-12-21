@@ -4,6 +4,18 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-21
 
+### [16] — v1.3.0: simpler READMEs in plain English
+
+Release notes, README and the file index now describe v1.3.0. The new `--simplify` mode, the Plain English standard and the smaller protocol files are all announced. This is phase 4, the last phase, of the v1.3.0 plan.
+
+Spec: mkpub-v1.3.0 (.nxtup/in progress/mkpub-v1.3.0.md)
+
+- `RELEASES.md`: Added — the v1.3.0 notes
+- `README.md`: Changed
+  - Changed — the release blurb now announces v1.3.0 (replaced, not stacked)
+  - Added — a `--simplify` bullet in the mode list and a branch in the router diagram
+- `llms.txt`: Added — an index line for `protocol-simplify.md`
+
 ### [15] — Protocol files are about a quarter smaller, so they load faster
 
 The files mkpub reads before each task are now shorter. They give the same instructions in fewer, simpler words. Together they went from 57 KB to 40 KB. This is phase 3 of the v1.3.0 plan.
